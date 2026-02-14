@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ff3d7f" />
+  <title>Валентинка 💘</title>
+
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon-192.png">
+
+  <style>
+    :root{
+      --bg1:#ff3d7f;
+      --bg2:#7c3aed;
+      --bg3:#0b1020;
+      --stroke: rgba(255,255,255,.18);
+      --text:#fff;
+      --muted: rgba(255,255,255,.75);
+      --shadow: 0 24px 80px rgba(0,0,0,.45);
+      --r: 26px;
+
+      --yesScale: 1;
+      --noScale: 1;
+
+      --btnH: 58px;
+    }
+    *{box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1000px 700px at 15% 10%, rgba(255,255,255,.24), transparent 55%),
+        radial-gradient(900px 700px at 85% 25%, rgba(255,255,255,.18), transparent 55%),
+        radial-gradient(900px 700px at 50% 110%, rgba(255,255,255,.14), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      padding-top: calc(18px + env(safe-area-inset-top));
+      padding-bottom: calc(18px + env(safe-area-inset-bottom));
+      overflow:hidden;
+    }
+
+    .sparkles{
+      position:fixed; inset:-60px;
+      background:
+        radial-gradient(2px 2px at 10% 20%, rgba(255,255,255,.6), transparent 60%),
+        radial-gradient(2px 2px at 30% 70%, rgba(255,255,255,.5), transparent 60%),
+        radial-gradient(2px 2px at 80% 35%, rgba(255,255,255,.45), transparent 60%),
+        radial-gradient(2px 2px at 65% 80%, rgba(255,255,255,.55), transparent 60%),
+        radial-gradient(2px 2px at 50% 45%, rgba(255,255,255,.4), transparent 60%);
+      opacity:.55;
+      animation: float 8s ease-in-out infinite;
+      pointer-events:none;
+    }
+    @keyframes float{ 0%,100%{transform: translateY(0)} 50%{transform: translateY(14px)} }
+
+    .app{
+      width: min(420px, 100%);
+      border-radius: var(--r);
+      background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06));
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(14px);
+      position:relative;
+    }
+
+    .top{
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.10);
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+    }
+    .heart{
+      width:14px; height:14px;
+      background: linear-gradient(135deg, #ffd1e1, #fff);
+      border-radius: 6px;
+      transform: rotate(45deg);
+      position:relative;
+      box-shadow: 0 0 18px rgba(255,255,255,.35);
+    }
+    .heart::before,.heart::after{
+      content:"";
+      position:absolute;
+      width:14px; height:14px; border-radius: 50%;
+      background: linear-gradient(135deg, #ffb8d0, #fff);
+      top:-7px; left:0;
+    }
+    .heart::after{ left:-7px; top:0; }
+
+    .chip{
+      font-size:12px;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.12);
+    }
+
+    .content{
+      padding: 18px 16px 16px;
+      text-align:center;
+    }
+    h1{
+      margin: 8px 0 8px;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+    .sub{
+      margin: 0 auto 14px;
+      max-width: 320px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .gifBox{
+      width: 170px;
+      height: 170px;
+      margin: 14px auto 18px;
+      border-radius: 30px;
+      background:
+        radial-gradient(140px 120px at 50% 40%, rgba(255,255,255,.22), transparent 60%),
+        radial-gradient(180px 120px at 50% 95%, rgba(0,0,0,.18), transparent 60%),
+        rgba(0,0,0,.10);
+      border: 1px solid rgba(255,255,255,.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .pulseHeart{
+      width: 74px;
+      height: 74px;
+      background: linear-gradient(135deg, #ffb6cc, #fff);
+      transform: rotate(45deg);
+      border-radius: 20px;
+      animation: pulse 1.2s ease-in-out infinite;
+      position:relative;
+      box-shadow: 0 22px 60px rgba(0,0,0,.25);
+    }
+    .pulseHeart::before,.pulseHeart::after{
+      content:"";
+      position:absolute;
+      width: 74px; height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff7ea7, #fff);
+    }
+    .pulseHeart::before{ top:-37px; left:0; }
+    .pulseHeart::after{ left:-37px; top:0; }
+    @keyframes pulse{
+      0%,100%{ transform: rotate(45deg) scale(1); }
+      50%{ transform: rotate(45deg) scale(1.14); }
+    }
+
+    .btnRow{
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+      flex-wrap: wrap;
+      padding: 0 16px 18px;
+    }
+
+    button{
+      border:none;
+      color:#fff;
+      height: var(--btnH);
+      border-radius: 18px;
+      padding: 0 18px;
+      font-size: 17px;
+      font-weight: 800;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+      user-select:none;
+      touch-action: manipulation;
+      border: 1px solid rgba(255,255,255,.20);
+      box-shadow: 0 16px 40px rgba(0,0,0,.25);
+      transition: transform .08s ease, filter .2s ease, opacity .2s ease;
+      min-width: 140px;
+    }
+    button:active{ transform: translateY(2px) scale(.98); }
+
+    .yes{
+      background: linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.10)),
+                  linear-gradient(135deg, #ff3d7f, #7c3aed);
+      transform: scale(var(--yesScale));
+    }
+    .no{
+      background: rgba(0,0,0,.18);
+      transform: scale(var(--noScale));
+    }
+
+    .ripple::after{
+      content:"";
+      position:absolute;
+      left: var(--x, 50%);
+      top: var(--y, 50%);
+      width:0; height:0;
+      border-radius:999px;
+      transform: translate(-50%,-50%);
+      background: radial-gradient(circle, rgba(255,255,255,.35), rgba(255,255,255,0) 60%);
+      opacity:0;
+      pointer-events:none;
+    }
+    .ripple.rippling::after{ animation: ripple .55s ease-out; }
+    @keyframes ripple{
+      0%{width:0;height:0;opacity:.95;}
+      100%{width:260px;height:260px;opacity:0;}
+    }
+
+    .msg{
+      padding: 0 18px 18px;
+      text-align:center;
+      color: rgba(255,255,255,.92);
+      font-size: 15px;
+      line-height: 1.45;
+      min-height: 38px;
+    }
+
+    .footer{
+      padding: 12px 16px 16px;
+      text-align:center;
+      color: rgba(255,255,255,.70);
+      font-size: 12px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.08);
+    }
+
+    canvas#confetti{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index: 99;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sparkles"></div>
+  <canvas id="confetti"></canvas>
+
+  <div class="app" role="application" aria-label="Валентинка">
+    <div class="top">
+      <div class="brand"><span class="heart"></span> Валентинка</div>
+      <div class="chip">PWA • на экран</div>
+    </div>
+
+    <div class="content">
+      <h1 id="title">Станешь моей валентинкой? 💘</h1>
+      <div class="sub" id="sub">Я обещаю: много улыбок, тепло и мини-счастье каждый день ✨</div>
+
+      <div class="gifBox" aria-hidden="true">
+        <div class="pulseHeart"></div>
+      </div>
+    </div>
+
+    <div class="btnRow" id="btnRow">
+      <button class="yes ripple" id="yesBtn">Да 💖</button>
+      <button class="no ripple" id="noBtn">Нет 🙃</button>
+    </div>
+
+    <div class="msg" id="msg"></div>
+
+    <div class="footer">
+      Подсказка: на телефоне открой → “Поделиться” → “На экран Домой”
+    </div>
+  </div>
+
+<script>
+(() => {
+  // --- PWA manifest + service worker (в одном файле) ---
+  const makeManifest = () => {
+    const manifest = {
+      name: "Валентинка",
+      short_name: "Love",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#0b1020",
+      theme_color: "#ff3d7f",
+      icons: [
+        { src: "icon-192.png", sizes: "192x192", type: "image/png" },
+        { src: "icon-512.png", sizes: "512x512", type: "image/png" }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("link");
+    link.rel = "manifest";
+    link.href = url;
+    document.head.appendChild(link);
+  };
+
+  const registerSW = async () => {
+    if (!("serviceWorker" in navigator)) return;
+
+    const swCode = `
+      const CACHE = "valentine-pwa-v2";
+      const ASSETS = ["./"];
+      self.addEventListener("install", (e) => {
+        e.waitUntil((async () => {
+          const cache = await caches.open(CACHE);
+          await cache.addAll(ASSETS);
+          self.skipWaiting();
+        })());
+      });
+      self.addEventListener("activate", (e) => {
+        e.waitUntil((async () => {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => k !== CACHE ? caches.delete(k) : null));
+          self.clients.claim();
+        })());
+      });
+      self.addEventListener("fetch", (e) => {
+        e.respondWith((async () => {
+          try { return await fetch(e.request); }
+          catch {
+            const cached = await caches.match(e.request);
+            return cached || new Response("Offline", { status: 503 });
+          }
+        })());
+      });
+    `;
+    const blob = new Blob([swCode], { type: "text/javascript" });
+    const swUrl = URL.createObjectURL(blob);
+    await navigator.serviceWorker.register(swUrl);
+  };
+
+  makeManifest();
+  registerSW();
+
+  // ---------------- UI logic ----------------
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn  = document.getElementById("noBtn");
+  const btnRow = document.getElementById("btnRow");
+  const msgEl  = document.getElementById("msg");
+  const title  = document.getElementById("title");
+  const sub    = document.getElementById("sub");
+
+  let yesScale = 1;
+  let noScale  = 1;
+
+  // пороги автосогласия
+  const AUTO_YES_NO_SCALE = 0.12;  // "Нет" слишком маленькая
+  const AUTO_YES_YES_SCALE = 3.0;  // "Да" слишком большая
+  let autoYesTriggered = false;
+
+  const setScales = () => {
+    document.documentElement.style.setProperty("--yesScale", yesScale);
+    document.documentElement.style.setProperty("--noScale", noScale);
+  };
+
+  const ripple = (btn, ev) => {
+    const r = btn.getBoundingClientRect();
+    btn.style.setProperty("--x", ((ev.clientX - r.left)) + "px");
+    btn.style.setProperty("--y", ((ev.clientY - r.top)) + "px");
+    btn.classList.remove("rippling");
+    void btn.offsetWidth;
+    btn.classList.add("rippling");
+  };
+
+  const noLines = [
+    "Хмм… точно? 😳",
+    "А если я скажу «пожалуйста»? 🥺",
+    "Я уже почти улыбаюсь… 😊",
+    "Ой, кнопка «Нет» что-то устала 😅",
+    "Кажется… «Да» выглядит всё привлекательнее 💖"
+  ];
+  let noCount = 0;
+
+  function doYes() {
+    if (autoYesTriggered) return;
+    autoYesTriggered = true;
+
+    celebrate();
+    title.textContent = "Урааа! 💞";
+    sub.textContent = "Ты только что сделала/сделал мой день намного лучше ✨";
+    msgEl.innerHTML = "Спасибо! Теперь официально: <b>мы валентинки</b> 💘<br>Обещаю беречь твою улыбку 😊";
+
+    yesBtn.disabled = true;
+    noBtn.disabled = true;
+
+    // оставляем только "Да" (выглядит как финальная кнопка)
+    noBtn.style.display = "none";
+    btnRow.style.justifyContent = "center";
+
+    yesScale = Math.max(yesScale, 2.6);
+    setScales();
+
+    yesBtn.style.width = "min(360px, 92%)";
+    yesBtn.style.margin = "0 auto";
+    yesBtn.style.display = "block";
+    yesBtn.style.filter = "brightness(1.08)";
+  }
+
+  noBtn.addEventListener("click", (e) => {
+    ripple(noBtn, e);
+
+    // уменьшаем "Нет" и увеличиваем "Да"
+    noScale = Math.max(0.06, noScale * 0.85);
+    yesScale = yesScale * 1.12;
+    setScales();
+
+    msgEl.textContent = noLines[Math.min(noCount, noLines.length - 1)];
+    noCount++;
+
+    if (noScale <= 0.08) {
+      noBtn.style.opacity = "0.18";
+      noBtn.style.filter = "blur(.2px)";
+    }
+
+    // автосогласие: выбора больше нет
+    if (!autoYesTriggered && (noScale <= AUTO_YES_NO_SCALE || yesScale >= AUTO_YES_YES_SCALE)) {
+      msgEl.textContent = "Ой... кажется выбора уже нет 😌💘";
+      setTimeout(doYes, 550);
+    }
+  });
+
+  yesBtn.addEventListener("click", (e) => {
+    ripple(yesBtn, e);
+    doYes();
+  });
+
+  setScales();
+
+  // ---------------- Confetti ----------------
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  let W, H;
+  const resize = () => {
+    W = canvas.width = window.innerWidth * devicePixelRatio;
+    H = canvas.height = window.innerHeight * devicePixelRatio;
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+  };
+  window.addEventListener("resize", resize);
+  resize();
+
+  let pieces = [];
+  let anim = null;
+
+  function celebrate(){
+    pieces = [];
+    const count = 180;
+    for(let i=0;i<count;i++){
+      pieces.push({
+        x: Math.random() * window.innerWidth,
+        y: -20 - Math.random()*window.innerHeight*0.3,
+        w: 6 + Math.random()*10,
+        h: 6 + Math.random()*14,
+        vx: -3 + Math.random()*6,
+        vy: 2 + Math.random()*6,
+        rot: Math.random()*Math.PI,
+        vr: -0.2 + Math.random()*0.4,
+        shape: Math.random() < 0.25 ? "heart" : "rect",
+        life: 240 + Math.random()*120
+      });
+    }
+    if(anim) cancelAnimationFrame(anim);
+    tick();
+  }
+
+  function drawHeart(x,y,s,rot){
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(rot);
+    ctx.scale(s,s);
+    ctx.beginPath();
+    ctx.moveTo(0, 0.3);
+    ctx.bezierCurveTo(-0.6, -0.2, -0.55, -0.8, 0, -0.55);
+    ctx.bezierCurveTo(0.55, -0.8, 0.6, -0.2, 0, 0.3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function tick(){
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+
+    for(const p of pieces){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.vy += 0.03;
+      p.life -= 1;
+
+      const t = (p.x / window.innerWidth);
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life/120));
+      ctx.fillStyle = `hsl(${Math.floor(320 - 120*t)}, 90%, 70%)`;
+
+      if(p.shape === "rect"){
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+        ctx.restore();
+      }else{
+        drawHeart(p.x, p.y, 10, p.rot);
+      }
+    }
+
+    pieces = pieces.filter(p => p.life > 0 && p.y < window.innerHeight + 80);
+    ctx.globalAlpha = 1;
+
+    if(pieces.length){
+      anim = requestAnimationFrame(tick);
+    }else{
+      ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    }
+  }
+})();
+</script>
+</body>
+</html>
